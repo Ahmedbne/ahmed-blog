@@ -1,5 +1,5 @@
 +++
-date = '2026-12-14T18:00:00+01:00'
+date = '2026-05-19T23:06:00+01:00'
 draft = false
 title = 'The Price of No Arbitrage: How Functional Analysis Determines the Value of Financial Claims'
 math = true
@@ -91,6 +91,24 @@ But $K$ is a subspace, and if $\lambda \cdot k$ were anything other than zero fo
 
 In the toy, $K$ is the line through $(20,-10)$, because one share on credit makes you 20 or loses you 10, and the perpendicular to that is $(1,2)$, and divided by three it's $(\tfrac{1}{3}, \tfrac{2}{3})$. There's your third.
 
+Now I've been sloppy on purpose, and I'd like to put a tie on for a minute and say the thing as one ought to say it. If you don't care for ties you can skip to where it says trouble, you won't have missed the story.
+
+We have a finite set $\Omega$ of tomorrows, each with $\mathbb{P}(\omega) \gt  0$, and dates $t = 0, 1, \dots, T$, and for each date a collection of events $\mathcal{F}\_t$ which are the ones that have been settled by then. We have $d$ assets with prices $S_t = (S^1_t, \dots, S^d_t)$, measured in units of cash, so that cash itself is always worth one. A strategy is a process $H$ where $H_t$ is what you hold between $t-1$ and $t$, and you've got to decide it with what you know at $t-1$, this is the whole of commercial honesty in one condition. What it earns you is
+
+$$(H \cdot S)\_T = \sum\_{t=1}^{T} H_t \cdot (S_t - S\_{t-1}) ,$$
+
+and $K$ is the set of all these gains. An arbitrage is a gain $k \in K$ with $k \ge 0$ everywhere and $k(\omega) \gt  0$ somewhere.
+
+**Theorem (Harrison, Kreps, Pliska).** *In this market there is no arbitrage if and only if there is a probability $\mathbb{Q}$, with $\mathbb{Q}(\omega) \gt  0$ for every $\omega$, under which $S$ is a martingale.*
+
+**Proof.** The easy way round. If $S$ is a $\mathbb{Q}$-martingale, then $\mathbb{E}\_{\mathbb{Q}}[H_t \cdot (S_t - S\_{t-1})] = \mathbb{E}\_{\mathbb{Q}}\left[ H_t \cdot \mathbb{E}\_{\mathbb{Q}}[S_t - S\_{t-1} \mid \mathcal{F}\_{t-1}] \right] = 0$, because $H_t$ is known at $t-1$ and may be taken out of the inner average. Add these up and $\mathbb{E}\_{\mathbb{Q}}[k] = 0$ for all $k \in K$. A nonnegative $k$ whose average is zero, with all weights strictly positive, is zero. The hard way round we've done, it's the perpendicular, it gives us a strictly positive $\mathbb{Q}$ with $\mathbb{E}\_{\mathbb{Q}}[k] = 0$ on $K$, and there's just one thing I skated over, which is why that makes $S$ a martingale and not merely something with the right average. So choose a date $t$ and an event $A \in \mathcal{F}\_{t-1}$, and consider the strategy of a very stubborn person who does nothing at all, except that if $A$ has happened they buy one share of asset $i$ at time $t-1$ and sell it at time $t$. The gain is $\mathbf{1}\_A (S^i_t - S^i\_{t-1})$, it's in $K$, therefore
+
+$$\mathbb{E}\_{\mathbb{Q}}\left[ \mathbf{1}\_A (S^i_t - S^i\_{t-1}) \right] = 0 \qquad \text{for every } A \in \mathcal{F}\_{t-1} ,$$
+
+and that is, word for word, the definition of $\mathbb{E}\_{\mathbb{Q}}[S^i_t \mid \mathcal{F}\_{t-1}] = S^i\_{t-1}$. $\blacksquare$
+
+So the stubborn person does the work. I'm very fond of that little step, one strategy for each event, as many tests as there are things that can happen, and the martingale property is just the statement that every one of these dull people breaks even.
+
 Now, the trouble. There's always trouble. The real world, or at least the world in the heads of people who model it, doesn't have finitely many tomorrows. The stock may go to 103.27 or to 103.28 or to any of the unspeakably many numbers in between (I've written about how many of those there are, [over here](/math/continuum/), they're as many as the subsets of the integers). So the list of $N$ numbers becomes a function, and $\mathbb{R}^N$ becomes a space with infinitely many dimensions, and all of the pictures I've just drawn, the sheet, the box, the perpendicular, have to be drawn again in a place where nobody can see anything.
 
 And that's what functional analysis is. It's geometry for the blind, and I say that with boundless admiration. It's a bunch of people in the 1920s, Hahn in Vienna, Banach in Lwów, Helly before both of them, who was shot in the lungs and spent years as a prisoner of war in Siberia and whose contribution everybody forgets to mention, asking what's left of geometry when you take the eyes away. And the jewel of it is the Hahn–Banach theorem. It says this. Suppose you've got a huge space, and a small subspace $M$ inside it, and on the small subspace you have a linear function $f$, a consistent way of putting numbers on things. And suppose it's dominated by some $p$, meaning $f \le p$ on $M$, where $p$ is defined everywhere and is sublinear, so $p(x+y) \le p(x) + p(y)$ and $p(tx) = t p(x)$ for $t \geq 0$. Then you can extend $f$ to the entire space, linearly, with $f \le p$ still true everywhere.
@@ -133,7 +151,19 @@ $$dS_t = r S_t dt + \sigma S_t d\widetilde{W}\_t ,$$
 
 $\mu$ has gone! It's gone! All the men in ties, swallowed. The price of an option doesn't depend on how fast you think the stock will rise, and this was the thing in Black and Scholes and Merton in 1973 that nobody could believe. Two people can disagree absolutely about where the stock is going, a pessimist and an optimist, a monk and a lunatic, and as long as they agree on $\sigma$, on how much it shakes, they must agree on the option to the last cent.
 
-But look what didn't change. The $\sigma$ did not change. And it can't, and here comes the universe thing again, the thing about agreeing on what is possible. You might think that if one can bend the drift with a change of measure then one can bend the volatility as well. No. If you watch a Brownian path over any stretch of time, however short, and you add up the squares of its tiny increments, you get exactly $\sigma^2$ times the length of the stretch, with probability one. A single path, one, tells you its volatility, with certainty. So a world with volatility 20% and a world with volatility 30% have no paths in common. Everything that happens in the one is impossible in the other. They're what we call mutually singular, they're two universes which share no history at all, and *there* you do have your thing that's worth nothing in one and everything in the other. So drift is an opinion, and volatility is a fact, it's written into the texture of the path. At least in this model, I hasten to say, at least in this model, since the actual markets have the bad taste to change their volatility whenever they feel like it.
+Would you like to see why Girsanov is true, at least at the final date? It's only completing a square. Put $Z = \exp(-\theta W_T - \tfrac{1}{2}\theta^2 T)$. Under $\mathbb{P}$ the variable $W_T$ is normal with variance $T$, so $\mathbb{E}\_{\mathbb{P}}[e^{a W_T}] = e^{a^2 T/2}$ for every number $a$, and with $a = -\theta$ you find $\mathbb{E}\_{\mathbb{P}}[Z] = 1$, so $\mathbb{Q}$ is an honest probability, and since $Z \gt  0$ it's equivalent. Now what does $\widetilde{W}\_T = W_T + \theta T$ look like through the eyes of $\mathbb{Q}$? For any $\lambda$,
+
+$$\mathbb{E}\_{\mathbb{Q}}\left[ e^{\lambda \widetilde{W}\_T} \right] = \mathbb{E}\_{\mathbb{P}}\left[ e^{(\lambda - \theta) W_T} \right] e^{\lambda \theta T - \theta^2 T/2} = e^{(\lambda-\theta)^2 T/2 + \lambda\theta T - \theta^2 T/2} = e^{\lambda^2 T/2} ,$$
+
+and everything with a $\theta$ in it has died, what's left is precisely the signature of a normal variable with mean zero and variance $T$. The drift was there under $\mathbb{P}$ and under $\mathbb{Q}$ it isn't, and all we did was to reweight the paths. Do the same for increments and you've got the entire Brownian motion.
+
+And since under $\mathbb{Q}$ the logarithm of $S_T$ is now an ordinary bell curve, the price of the call is an ordinary integral, $C = e^{-rT} \mathbb{E}\_{\mathbb{Q}}[(S_T - K)^+]$, and if you do it, one afternoon, with a cup of tea, out comes
+
+$$C = S_0 \Phi(d_1) - K e^{-rT} \Phi(d_2) , \qquad d\_{1,2} = \frac{\ln(S_0/K) + (r \pm \tfrac{1}{2}\sigma^2) T}{\sigma \sqrt{T}} ,$$
+
+the most famous formula in finance, which here is nothing more than the average of a thing under the perpendicular. ($K$ is the strike in this one, not the subspace. I'm sorry. There are only so many letters.)
+
+But look what didn't change. The $\sigma$ did not change. And it can't, and here comes the universe thing again, the thing about agreeing on what is possible. You might think that if one can bend the drift with a change of measure then one can bend the volatility as well. No. If you watch a Brownian path over any stretch of time, however short, and you add up the squares of its tiny increments, you get exactly $\sigma^2$ times the length of the stretch, with probability one. (Cut a stretch of length $t$ into $n$ pieces, and the sum of the squared increments has mean $\sigma^2 t$ and variance $2\sigma^4 t^2/n$, which goes to zero, that's the reason, and if you cut by halving each time then Borel and Cantelli will upgrade it to certainty.) A single path, one, tells you its volatility, with certainty. So a world with volatility 20% and a world with volatility 30% have no paths in common. Everything that happens in the one is impossible in the other. They're what we call mutually singular, they're two universes which share no history at all, and *there* you do have your thing that's worth nothing in one and everything in the other. So drift is an opinion, and volatility is a fact, it's written into the texture of the path. At least in this model, I hasten to say, at least in this model, since the actual markets have the bad taste to change their volatility whenever they feel like it.
 
 Now I've got to talk about the second theorem, because so far I've talked as if there's one $\mathbb{Q}$, *the* $\mathbb{Q}$, and I've been cheating.
 
@@ -144,6 +174,14 @@ So what's the price? There isn't one! Or rather there's an interval, and the mat
 $$\sup\_{\mathbb{Q}} \mathbb{E}\_{\mathbb{Q}}[X] = \text{the cheapest cost of covering } X \text{ in every circumstance} ,$$
 
 the most pessimistic universe gives you the price of total safety. On the left, you look at all the possible worlds. On the right, you look at all the possible trades. And they meet.
+
+I can prove most of this to you in a paragraph, and it's rather a good paragraph. Write $p(X)$ for the cheapest cost of covering $X$, so the least $x$ for which there's some $k \in K$ with $x + k \ge X$ (in the finite world that least value is attained). The cheapest cost of covering the *opposite* position, $-X$, is $p(-X)$, and so $-p(-X)$ is the most you could raise for certain by owning $X$. Now take any price $x$ strictly in between,
+
+$$-p(-X) \lt  x \lt  p(X) ,$$
+
+and let the thing trade at $x$. I claim nobody can cheat. Suppose they could, with a gain $k + c(X - x) \ge 0$, not identically zero, where $k \in K$ and $c$ is how many they bought. If $c = 0$ it would be an arbitrage in the old market, and there aren't any. If $c \lt  0$, divide by $|c|$ and it says $x + k^{\prime} \ge X$ for some $k^{\prime} \in K$, so $x \ge p(X)$, which it isn't. If $c \gt  0$, divide by $c$ and it says $-x + k^{\prime} \ge -X$, so $-x \ge p(-X)$, which it isn't either. So the bigger market has no arbitrage, so by the theorem it has its own $\mathbb{Q}$, which is in particular a martingale measure for the old one, and it satisfies $\mathbb{E}\_{\mathbb{Q}}[X] = x$. Every price in the open interval is the price in some universe. And no universe can go outside of it, since $x + k \ge X$ gives $x \ge \mathbb{E}\_{\mathbb{Q}}[X]$ on taking averages. $\blacksquare$
+
+That's all the freedom there is and we know its exact shape, an interval, and a point only when the two ends touch.
 
 Why were there many? Because with two tomorrows and two instruments, stock and cash, you could build everything, and with three tomorrows you can't, the soya lobster's missing a claw. A market where every payoff can be manufactured is called complete, and the second fundamental theorem says that an arbitrage-free market is complete exactly when the measure $\mathbb{Q}$ is unique. The proof's lovely and it's short. If everything can be manufactured then in particular the ticket which pays 1 if the event $A$ happens can be manufactured, and the cost of manufacturing it is $\mathbb{Q}(A)$, whichever $\mathbb{Q}$ you take, so all the $\mathbb{Q}$ agree on all the events, so there's only one. And the other way, if something can't be manufactured, then what can be manufactured is a proper subspace, so there's a direction perpendicular to it, some nonzero $Y$ with $\mathbb{E}\_{\mathbb{Q}}[Yk] = 0$ for everything $k$ you can build, cash included. Then take your $\mathbb{Q}$ and nudge it,
 

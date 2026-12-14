@@ -1,5 +1,5 @@
 +++
-date = '2026-12-14T15:00:00+01:00'
+date = '2026-07-28T22:37:00+01:00'
 draft = false
 title = 'Tangled Mathematics: How Algebra Learns to Recognise a Knot'
 math = true
@@ -84,6 +84,20 @@ $$2x \equiv y + z \pmod 5 ,$$
 
 and if you put three instead of five in there you get back precisely the rule of the crayons, go on, check. With five it works for the figure-eight, and so it's really knotted. You can do it with any odd prime. A whole family of crayons.
 
+Here, I'll give you the colouring, so you needn't believe me. Walk along the figure-eight from gap to gap and you pass four arcs, and you colour them 0, 1, 4, 3 in that order. There are four crossings, so there are four sums to check, with the arc on top on the left and the two bits underneath on the right,
+
+$$2 \cdot 3 \equiv 0 + 1 , \quad 2 \cdot 0 \equiv 1 + 4 , \quad 2 \cdot 1 \equiv 4 + 3 , \quad 2 \cdot 4 \equiv 3 + 0 \pmod 5 ,$$
+
+and all four are true.
+
+And I can show you that the rule survives the three moves for every one of these families in one go, which is where a mathematician starts to purr. When a strand coloured $y$ passes beneath a strand coloured $x$, it comes out the other side coloured $2x - y$. Let me write $x \triangleright y = 2x - y$ for "what becomes of $y$ after going under $x$". Then
+
+$$x \triangleright x = x , \qquad x \triangleright (x \triangleright y) = y , \qquad x \triangleright (y \triangleright z) = (x \triangleright y) \triangleright (x \triangleright z) ,$$
+
+the first two you see at once, and for the third the left hand side is $2x - 2y + z$ and so is the right. Now look at what these three laws say! The first says a strand which goes under itself comes out unchanged, and that's the twist. The second says go under and come back and you're what you were, that's the poke. And the third one says it doesn't matter in which order you settle three strands, that's the slide. Three laws, three moves, one for one. So the number of colourings can't change under any of them, so by Reidemeister it belongs to the knot. $\blacksquare$
+
+Sets with an operation that obeys those three laws are called quandles, I promise I'm not making that up. David Joyce chose the word in his thesis because he wanted one that didn't mean anything else.
+
 But what *are* the colours? You can just do it as a game and be happy, but it's odd, isn't it, that it should work. Why three? Who ordered that? When some stupid trick works that well there's usually something enormous standing behind it, and here there is. And it's the jelly.
 
 Remember that we moved the jelly and not the string. So look at the jelly, the space around the knot, everything apart from the knot itself. The complement. And walk around in there. Say you're a fly, and you've got an infinitely long thread attached to you, and you start from a certain place, from my nose let's say, and you fly off and go around, through the loops of the knot, under this strand, around that one, and you come back to my nose. And I hold the two ends of your thread and I pull. If you didn't go around anything then it all comes back to me. If you went around a strand it catches. So the fly's journeys, up to wriggling of the thread, are a way of feeling the knot in the dark. And you can do one journey and then another, that's a product, and you can do a journey backwards, that's an inverse. It's a group! Poincaré invented that in 1895, it's called the fundamental group, and for a knot we take the fundamental group of the complement, we just say the knot group,
@@ -114,7 +128,7 @@ $$\nabla(L\_+) - \nabla(L\_-) = z \nabla(L_0) , \qquad \nabla(\text{unknot}) = 1
 
 and that is all, that's the entire machine. Because, remember your other pocket, every knot can be undone by changing crossings. So you change a crossing, you pay with a simpler picture multiplied by $z$, and go on until it's nothing but circles.
 
-Let's do the trefoil, it's fun, it takes three lines. Change one crossing of the (right-handed) trefoil and it falls open, it's the unknot, worth 1. Reconnect that crossing, and you've got two rings linked together once, the Hopf link, like on a wedding invitation. Change one crossing of *that* and the rings come apart, and two separate rings are worth 0 (exercise! take a circle with one twist in it, it's the unknot whichever way you twist it, so the difference is 0, so $z$ times the two rings is 0). Reconnect it and it's a single circle, 1. So the two linked rings are worth $0 + z \cdot 1 = z$, and the trefoil's worth
+(Conway's rule had better not depend on which crossings you choose to change, and it doesn't, that's a theorem and it needs proving, it follows from Alexander's construction, and I'm asking you for credit on that one.) Let's do the trefoil, it's fun, it takes three lines. Change one crossing of the (right-handed) trefoil and it falls open, it's the unknot, worth 1. Reconnect that crossing, and you've got two rings linked together once, the Hopf link, like on a wedding invitation. Change one crossing of *that* and the rings come apart, and two separate rings are worth 0 (exercise! take a circle with one twist in it, it's the unknot whichever way you twist it, so the difference is 0, so $z$ times the two rings is 0). Reconnect it and it's a single circle, 1. So the two linked rings are worth $0 + z \cdot 1 = z$, and the trefoil's worth
 
 $$\nabla = 1 + z \cdot z = 1 + z^2 .$$
 
@@ -150,7 +164,23 @@ It's got a skein rule as well, almost the same as Conway's, with the $t$ put in 
 
 $$t^{-1} V(L\_+) - t V(L\_-) = \left( t^{1/2} - t^{-1/2} \right) V(L_0) ,$$
 
-and you stare at it and you think, that's *it*? Anyone could have tried that! It'd been lying there for fifty years, any student could've put a crooked $t$ into Conway's rule to see what happens. And no one did. And within months, once people knew, several teams found the general one, independently, practically at the same moment, and they had to publish together and name it with everybody's initials. And then Louis Kauffman found a way of getting Jones's from scratch with practically nothing, you take every crossing and you open it up in both of the possible ways, and count circles, you could teach it at school. He, and Murasugi, and Thistlethwaite, used it in 1987 to prove things which Tait, with his smoke rings, had only guessed, a hundred years after. That when a diagram alternates, over, under, over, under, and has no silly removable crossings, it can't be drawn with fewer. Tait knew. He'd just known it, from looking.
+and you stare at it and you think, that's *it*? Anyone could have tried that! It'd been lying there for fifty years, any student could've put a crooked $t$ into Conway's rule to see what happens. And no one did. And within months, once people knew, several teams found the general one, independently, practically at the same moment, and they had to publish together and name it with everybody's initials. And then Louis Kauffman found a way of getting Jones's from scratch with practically nothing, you take every crossing and you open it up in both of the possible ways, and count circles, you could teach it at school.
+
+In fact let's, it's only half a page and it's the cleverest half page in the subject. To each diagram $D$ we want to attach a polynomial $\langle D \rangle$ in a letter $A$. At a crossing, there are two ways of cutting it open so the strands no longer cross, and which of them is which is settled by the upper strand, swing it anticlockwise and join the two regions it sweeps, that's the first way. Kauffman simply declares
+
+$$\langle \text{crossing} \rangle = A \langle \text{first opening} \rangle + A^{-1} \langle \text{second opening} \rangle , \qquad \langle D \cup \text{a spare circle} \rangle = \delta \langle D \rangle , \qquad \langle \text{circle} \rangle = 1 ,$$
+
+and waits to see what $\delta$ has to be. With $n$ crossings you get $2^n$ pictures made only of circles, and you add up, no thinking required. Now do the poke, two strands, two crossings. Opening both in all four ways, you find that the picture you want, the two strands pulled apart, comes out with coefficient $A \cdot A^{-1} = 1$, splendid, and the other picture, with the strands reconnected the wrong way, comes with coefficient
+
+$$A^2 + A^{-2} + \delta ,$$
+
+and we'd like that to be zero, so we just *make* it zero, $\delta = -A^2 - A^{-2}$. Done! And the slide then comes free, you don't even need to choose anything, you open one crossing and use the poke twice. I think that's outrageous. It's only the twist which misbehaves, an added curl multiplies everything by $-A^{3}$ or $-A^{-3}$ according to its direction, but there's the writhe, remember poor Little and his writhe, the number $w$ that counts crossings with signs, which changes under the twist and under nothing else. So let the one cancel the other,
+
+$$V(K) = (-A^3)^{-w(D)} \langle D \rangle , \qquad t = A^{-4} ,$$
+
+and that doesn't change under any of the three moves, so it belongs to the knot, and it's the Jones polynomial. $\blacksquare$ Little's number, which wasn't an invariant and which he swore was one, turns out to be exactly the correction that was needed to make a real one. I hope somebody's told him.
+
+Kauffman, and Murasugi, and Thistlethwaite, used it in 1987 to prove things which Tait, with his smoke rings, had only guessed, a hundred years after. That when a diagram alternates, over, under, over, under, and has no silly removable crossings, it can't be drawn with fewer. Tait knew. He'd just known it, from looking.
 
 Jones received the Fields medal in Kyoto in 1990 and gave his lecture in an All Blacks rugby shirt. He died in 2020. I'd have liked to hear him talk. And Edward Witten, round about the same time, showed that the Jones polynomial's what you get if you do quantum field theory in three dimensions and you ask for the average of a certain thing along the knot. So you see. Kelvin was wrong, atoms aren't knots, and the whole table was for nothing, and a hundred and twenty years later the knots come back into physics through a window that nobody knew was there. I don't believe in providence but I do see why people do.
 

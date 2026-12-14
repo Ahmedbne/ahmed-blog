@@ -1,5 +1,5 @@
 +++
-date = '2026-12-14T16:00:00+01:00'
+date = '2026-06-14T16:00:00+01:00'
 draft = false
 title = 'Two Suns from One: The Mathematical Paradox That Defies Our Intuition About Volume'
 math = true
@@ -37,6 +37,12 @@ the entire dictionary, out of two volumes. And you haven't even touched the othe
 $$F_2 = W(b) \cup b W(b^{-1}) ,$$
 
 and there's the entire dictionary again. Two dictionaries from one. Four volumes, two of them shifted, no word written that wasn't there before.
+
+Perhaps I should say what I'm proving, so that you can hold me to it. Call two sets $A$ and $B$ in space *equidecomposable*, and write $A \sim B$, if you can cut $A$ into finitely many pieces $A_1, \dots, A_m$, without overlap, and find rigid motions $g_1, \dots, g_m$, so that $g_1 A_1, \dots, g_m A_m$ don't overlap either and make up exactly $B$. If you can go from $A$ to $B$ and from $B$ to $C$ then you can go from $A$ to $C$, you just cut along both sets of cuts at once, so it's a perfectly respectable notion of sameness.
+
+**Theorem (Banach and Tarski, 1924).** *A solid ball in three dimensions is equidecomposable with two disjoint copies of itself.*
+
+Everything from here on is the proof.
 
 {{< rawhtml >}}
 <figure style="margin:2.5rem 0;">
@@ -86,7 +92,21 @@ And why would no word ever get you home? It's such a sweet argument. Suppose the
 
 $$\frac{1}{3^k} \left( x, \ y \sqrt{2}, \ z \right) ,$$
 
-with $x$, $y$, $z$ whole numbers, you check it by induction. And now the remarkable thing is that $y$ is *never divisible by three*. Never. You look at what each turn does to $x$, $y$, $z$ modulo three, there are just a handful of cases, and divisibility by three has no way of getting in. Now if the word had brought the point back to $(1,0,0)$ then $y$ would be zero, and zero is divisible by three. So it hasn't. That's it! There's no geometry left. The sphere's being protected from coming home by the number three. All those turns, millions of turns, tumbling in space, the orange never in the same position twice, because of something that a child could check about leftovers when you divide by three.
+with $x$, $y$, $z$ whole numbers. And now the remarkable thing is that $y$ is *never divisible by three*. Never. I'll do it properly, since the whole orange hangs from this nail. Multiply out the matrices and see what a turn does to the three whole numbers. With the sign $s = +1$ for a letter and $s = -1$ for its inverse,
+
+$$a^{s} : (x, y, z) \mapsto (x - 4sy, \ y + 2sx, \ 3z) , \qquad b^{s} : (x, y, z) \mapsto (3x, \ y - 2sz, \ z + 4sy) .$$
+
+We start from $(1, 0, 0)$ and the first turn is an $a^{s}$, so $y$ becomes $\pm 2$, not divisible by three, good. Now suppose it's been fine up to some moment, let $y$ be the present value and $y\_{\text{old}}$ the one just before, and look at the next letter.
+
+If the next letter is of the other kind, an $a$ after a $b$ or a $b$ after an $a$, then the number that gets added to $y$ is $\pm 2x$ or $\pm 2z$, and that very number has just been multiplied by three by the previous turn. So modulo three nothing changes, $y\_{\text{new}} \equiv y$.
+
+If the next letter is the same as the last one (it can't be its inverse, they'd have cancelled), then a small calculation, which I urge you to do because it's satisfying in the way that popping bubble wrap is satisfying, gives for both letters
+
+$$y\_{\text{new}} = 2y - 9 y\_{\text{old}} \equiv 2y \pmod 3 .$$
+
+So $y$ is always, modulo three, either what it was or twice what it was, and if it wasn't zero it's not going to become zero. Divisibility by three has no way of getting in. $\blacksquare$
+
+Now if the word had brought the point back to $(1,0,0)$ then $y$ would be zero, and zero is divisible by three. So it hasn't. That's it! There's no geometry left. The sphere's being protected from coming home by the number three. All those turns, millions of turns, tumbling in space, the orange never in the same position twice, because of something that a child could check about leftovers when you divide by three.
 
 And it's here, by the way, that the dimension comes in. In the plane you can't do it. Rotations in a plane around a point all commute, thirty degrees then fifty is the same as fifty then thirty, so you'll never find a free group in there. Even if you throw in the translations it's too tame, the group's amenable, and Banach proved in 1923, the year before, that in the plane and on the line there's a perfectly consistent way to give an area to *every* set, no matter how horrible, respected by all the rigid movements, so no doubling, ever, in the plane. It's in three dimensions that it goes wrong. And you know why, you can do it right now, with a book. Put it flat in front of you. Turn it a quarter forward and then a quarter to the right. Now start over and turn it a quarter to the right and then a quarter forward. It's not in the same position! The order matters. This stupid thing with a book, that any removal man knows in his shoulders, trying to get a sofa round a staircase, that's where the second orange comes from. All of it. If space was a bit more obedient then we'd be safe.
 
@@ -112,9 +132,13 @@ $$G_1 M \cup a G_2 M = S^2 \setminus D , \qquad G_3 M \cup b G_4 M = S^2 \setmin
 
 Two spheres! Out of four pieces of one sphere, by turning two of them by seventy degrees. The skin's been doubled.
 
-What remains is housekeeping. The dust $D$, countable. Find an axis which avoids it, and an angle such that when you turn $D$ by this angle again and again it never lands on itself, there are only countably many angles that'd be bad and there are uncountably many angles, so one of them is good, take it. Then $D$, and $D$ turned once, and $D$ turned twice, and so on, they're all disjoint, they're the rooms of the hotel, and you shift them all by one and the dust is absorbed or it reappears, as you wish. Then go from the skin to the flesh, you replace every point of the skin by the spoke that goes from it down towards the centre. The pieces become sort of infinitely fine bunches of needles. This doubles the solid ball, apart from its exact centre, one single point, and a point we know how to deal with, that was the circle with a hole, we take a tiny circle through the centre and do it there. And it's done. If you keep count carefully then five pieces are enough, that's Raphael Robinson in 1947, and he proved that four aren't. One of the five can be a single point! I find that so charming. Four monsters and a dot.
+What remains is housekeeping. The dust $D$, countable. Find an axis which avoids it, and an angle such that when you turn $D$ by this angle again and again it never lands on itself, there are only countably many angles that'd be bad and there are uncountably many angles, so one of them is good, take it. Then $D$, and $D$ turned once, and $D$ turned twice, and so on, they're all disjoint, they're the rooms of the hotel, and you shift them all by one and the dust is absorbed or it reappears, as you wish. In symbols, with $\rho$ for that turn and $E = D \cup \rho D \cup \rho^2 D \cup \cdots$, we've got $\rho E = E \setminus D$, so
 
-And the pea and the Sun, well, if you can double once you can double many times, make enough copies to cover the Sun, and then there's an argument just like the theorem about infinite sets where $A$ fits into $B$ and $B$ fits into $A$ so they're the same, and it gives you that any two solid things whatsoever, so long as they're bounded and each has a bit of inside, can be cut into finitely many pieces and turned one into the other. A teaspoon, and the Eiffel Tower. There's even a result by Trevor Wilson from 2005 that says that you can do the move continuously, the pieces slide from one arrangement to the other without ever bumping into each other. I try to imagine that and something in my head simply goes off, like a fuse.
+$$S^2 = E \cup (S^2 \setminus E) \ \sim \ \rho E \cup (S^2 \setminus E) = S^2 \setminus D ,$$
+
+in two pieces, and the sphere is as good as the sphere without its dust. (Why only countably many bad angles? An angle's bad if some $n$ turns take some dust point $d$ to another dust point $d^{\prime}$, and for each choice of $n$, $d$, $d^{\prime}$ there are at most $n$ such angles, and countably many times finitely many is countable.) Then go from the skin to the flesh, you replace every point of the skin by the spoke that goes from it down towards the centre. The pieces become sort of infinitely fine bunches of needles. This doubles the solid ball, apart from its exact centre, one single point, and a point we know how to deal with, that was the circle with a hole, we take a tiny circle through the centre and do it there. And it's done. If you keep count carefully then five pieces are enough, that's Raphael Robinson in 1947, and he proved that four aren't. One of the five can be a single point! I find that so charming. Four monsters and a dot.
+
+And the pea and the Sun, well, if you can double once you can double many times, make enough copies to cover the Sun, and then there's an argument just like the theorem of Cantor, Schröder and Bernstein, where $A$ fits into $B$ and $B$ fits into $A$ so they're the same. Suppose $A$ is equidecomposable with a part of $B$, through a map $f$ which moves finitely many pieces rigidly, and $B$ with a part of $A$, through a map $g$. Take the bit of $A$ that $g$ never reaches, $C_0 = A \setminus g(B)$, and chase it round and round, $C = C_0 \cup gf(C_0) \cup gfgf(C_0) \cup \cdots$. Then use $f$ on $C$ and $g^{-1}$ on everything else, and you can check that this is a bijection from $A$ onto $B$, and it's made of finitely many rigid pieces because $f$ and $g$ were. And the pea certainly fits inside the Sun, and the Sun can be covered by enough copies of the pea, which the pea itself can manufacture, so the Sun fits, piecewise, into the pea. So it gives you that any two solid things whatsoever, so long as they're bounded and each has a bit of inside, can be cut into finitely many pieces and turned one into the other. A teaspoon, and the Eiffel Tower. There's even a result by Trevor Wilson from 2005 that says that you can do the move continuously, the pieces slide from one arrangement to the other without ever bumping into each other. I try to imagine that and something in my head simply goes off, like a fuse.
 
 Now. Where did the extra volume come from? That's the question everybody asks, and it's a natural one, and the answer's a bit like when you ask where the light goes when you close the fridge. There isn't any extra volume because in between there was no volume. I don't mean that the volume of the pieces was zero. I mean that the pieces don't have one. The question *how big is this piece* has no answer, there isn't any number that'd do. Let's see it with $M$, the home stars. Suppose it had an area, some number $m$. Then each rotated copy $gM$, for every word $g$, has the same area $m$, because turning doesn't change areas. But all these copies together, countably many of them, without overlap, make up the entire sphere (minus the dust, which weighs nothing). So
 

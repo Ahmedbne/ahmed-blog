@@ -1,5 +1,5 @@
 +++
-date = '2026-12-14T17:00:00+01:00'
+date = '2026-07-05T11:23:00+01:00'
 draft = false
 title = 'The Curse of Dimensionality Has a Beautiful Side: Why Randomness Creates Orthogonality'
 math = true
@@ -24,7 +24,7 @@ But you see the trick now, the trick is general. In any number of dimensions you
 
 $$f_n(t) = c_n (1-t^2)^{\frac{n-3}{2}} , \qquad -1 \le t \le 1 ,$$
 
-where $c_n$ is whatever number makes the total equal to one. Please look at it for a second, look at what happens when you feed it small numbers. With $n=3$ the exponent's zero, the whole thing's constant, and hello Archimedes. With $n=2$ the exponent is $-1/2$ and the density explodes at the two ends, because a point going around a circle spends a lot of its time near the extremes, as anyone who's been on a Ferris wheel has noticed. With $n=4$ it's a half circle, literally, $\sqrt{1-t^2}$, the graph is a semicircle, and that semicircle has its own outrageous career in physics, in the energy levels of heavy nuclei, for reasons which aren't completely unrelated and which I'm going to nobly refrain from going into.
+where $c_n$ is whatever number makes the total equal to one (it's $\Gamma(\tfrac{n}{2}) / (\sqrt{\pi} \Gamma(\tfrac{n-1}{2}))$, if you were going to ask). Please look at it for a second, look at what happens when you feed it small numbers. With $n=3$ the exponent's zero, the whole thing's constant, and hello Archimedes. With $n=2$ the exponent is $-1/2$ and the density explodes at the two ends, because a point going around a circle spends a lot of its time near the extremes, as anyone who's been on a Ferris wheel has noticed. With $n=4$ it's a half circle, literally, $\sqrt{1-t^2}$, the graph is a semicircle, and that semicircle has its own outrageous career in physics, in the energy levels of heavy nuclei, for reasons which aren't completely unrelated and which I'm going to nobly refrain from going into.
 
 And with $n = 10{,}000$? Then you're taking a number which is slightly less than one, $1 - t^2$, and raising it to the power of about five thousand. And you know what happens to numbers slightly less than one when you do that to them. They die. At $t = 0.1$, which isn't even an ambitious angle, you've got $0.99$ to the power five thousand which is about $10^{-22}$. The only place which survives the slaughter is $t$ near zero. The only place which survives is the perpendicular.
 
@@ -98,6 +98,22 @@ $$\mathbb{P}\left( \langle X, Y \rangle \ge \varepsilon \right) \le e^{-n \varep
 
 There's the good version, not one over $n$ but exponential in $n$, that's Chebyshev's flight landing at 14:07. With $n = 10{,}000$ and $\varepsilon = 0.1$, both sides together, at most $2e^{-50}$, around $4 \times 10^{-22}$.
 
+I shan't ask you to take that on trust, because there's a proof I'm rather in love with, and it only needs two things we already own, the roundness of the Gaussian and the fact that factorials grow. Here it is in full.
+
+**Theorem.** *Let $X$ be uniform on the sphere $S^{n-1}$. Then $\mathbb{P}(X_1 \ge \varepsilon) \le e^{-n\varepsilon^2/2}$ for every $\varepsilon \ge 0$.*
+
+**Proof.** Write a Gaussian vector as its length times its direction, $G = \Vert G \Vert X$. By roundness the two are independent, knowing how far you went tells you nothing about which way. So for each whole number $k$ the moments factorise, $\mathbb{E}[G_1^{2k}] = \mathbb{E}[\Vert G \Vert^{2k}] \mathbb{E}[X_1^{2k}]$, and both of the Gaussian ones are classical,
+
+$$\mathbb{E}[X_1^{2k}] = \frac{\mathbb{E}[G_1^{2k}]}{\mathbb{E}[\Vert G \Vert^{2k}]} = \frac{1 \cdot 3 \cdot 5 \cdots (2k-1)}{n (n+2) \cdots (n+2k-2)} \le \frac{1 \cdot 3 \cdot 5 \cdots (2k-1)}{n^k} .$$
+
+(Put $k=1$ and there's our $1/n$ again, waving.) The odd moments are zero by symmetry. Now add them all up into an exponential, for any $\lambda \gt  0$, using that $1 \cdot 3 \cdots (2k-1)$ divided by $(2k)!$ is exactly $1/(2^k k!)$,
+
+$$\mathbb{E}[e^{\lambda X_1}] = \sum\_{k \ge 0} \frac{\lambda^{2k}}{(2k)!} \mathbb{E}[X_1^{2k}] \le \sum\_{k \ge 0} \frac{1}{k!} \left( \frac{\lambda^2}{2n} \right)^k = e^{\lambda^2/(2n)} .$$
+
+And then Markov's inequality, the humblest tool in the box, gives $\mathbb{P}(X_1 \ge \varepsilon) \le e^{-\lambda\varepsilon} \mathbb{E}[e^{\lambda X_1}] \le e^{-\lambda\varepsilon + \lambda^2/(2n)}$, and $\lambda$ is ours to choose, so we choose the best, $\lambda = n\varepsilon$. $\blacksquare$
+
+What it says, in plain clothes, is that a coordinate of a random direction is never wilder than a bell curve of variance $1/n$. Its every moment is smaller. The sphere is more disciplined than Gauss.
+
 And now let me play with this, because exponentials are toys, they are the best toys. In ten thousand dimensions how many directions can be exactly perpendicular to each other? Ten thousand. Not one more. That's what dimension means. It's the most rigid thing in the world, it's linear algebra, you can beg and plead. Now relax, just a tiny bit. Let's say I'd be happy with nearly perpendicular, all the cosines less than $0.1$ in size, every angle within six degrees of square. How many can I have? Let me throw $N$ random ones in, and worry about every pair. There are fewer than $N^2/2$ pairs, each one misbehaves with probability at most $2e^{-n\varepsilon^2/2}$, so the probability that *any* pair at all misbehaves is less than
 
 $$\frac{N^2}{2} \cdot 2 e^{-n\varepsilon^2/2} = N^2 e^{-n\varepsilon^2/2} ,$$
@@ -116,7 +132,13 @@ Let me go back, I skipped something which I should've said. I said that a random
 
 $$\mathbb{P}\left( \left| \frac{1}{n} \sum\_{i=1}^n \varepsilon_i \delta_i \right| \ge t \right) \le 2 e^{-n t^2 / 2} ,$$
 
-and look at the right hand side. It's the same! It's the same exponential as the sphere, the same $n$ and the same square and the same two. So the thing that looked like an insane fact of high-dimensional geometry, strangers being perpendicular, and the thing your uncle knows, that if you toss a lot of coins you get about half heads, they're the same fact. They've got the same fingerprints. The perpendicular is the fifty-fifty. Agreement in one coordinate, disagreement in the next, little yes, little no, and with enough of them the yeses and noes eat each other up and what's left over is the silence, of size $\sqrt{n}$ out of $n$.
+and look at the right hand side. It's the same! It's the same exponential as the sphere, the same $n$ and the same square and the same two.
+
+And it isn't merely that the answers agree, the proofs agree. For one coin $\varepsilon = \pm 1$ you've got
+
+$$\mathbb{E}[e^{\lambda \varepsilon}] = \cosh \lambda = \sum\_{k \ge 0} \frac{\lambda^{2k}}{(2k)!} \le \sum\_{k \ge 0} \frac{\lambda^{2k}}{2^k k!} = e^{\lambda^2/2} ,$$
+
+since $(2k)! \ge 2^k k!$, and the coins are independent so the exponentials multiply, and then it's Markov and choosing the best $\lambda$, the very same three steps in the same order. So the thing that looked like an insane fact of high-dimensional geometry, strangers being perpendicular, and the thing your uncle knows, that if you toss a lot of coins you get about half heads, they're the same fact. They've got the same fingerprints. The perpendicular is the fifty-fifty. Agreement in one coordinate, disagreement in the next, little yes, little no, and with enough of them the yeses and noes eat each other up and what's left over is the silence, of size $\sqrt{n}$ out of $n$.
 
 I think that was the moment I stopped finding it strange, myself. And then you meet Paul Lévy and it's strange again.
 
@@ -134,7 +156,7 @@ $$\mathbb{P}\left( |f(G) - \mathbb{E} f(G)| \ge t \right) \le 2 e^{-t^2/(2L^2)} 
 
 and the thing to notice is what isn't there. There's no $n$. The dimension has left the building. You can have a million variables, a billion, and if the function's got bounded steepness it fluctuates like *one* Gaussian. Put $f(x) = \Vert x \Vert$ and you've got the empty shell from earlier, thickness one, whatever the dimension.
 
-Now I'm supposed to talk about the curse. Richard Bellman called it that in the fifties, the curse of dimensionality, he was trying to optimise things with many variables and everything exploded in his face. And the curse is real and it comes from the very same place. If any two random points on the sphere are perpendicular then the distance between them is, by Pythagoras, $\sqrt{2}$. Any two! All of them! Everyone's at the same distance from everyone else. So imagine you're trying to find the nearest neighbour of something, the most similar patient, the most similar customer, in data with ten thousand truly independent features. There's no nearest neighbour. I mean there's one, technically, but he's nearest the way one grain of sand is the tallest. Nearest and furthest are about the same. Similarity has evaporated.
+Now I'm supposed to talk about the curse. Richard Bellman called it that in the fifties, the curse of dimensionality, he was trying to optimise things with many variables and everything exploded in his face. And the curse is real and it comes from the very same place. If any two random points on the sphere are perpendicular then the distance between them is, by Pythagoras, $\sqrt{2}$. Any two! All of them! Everyone's at the same distance from everyone else. (It's one line, $\Vert X - Y \Vert^2 = 2 - 2 \langle X, Y \rangle$, and the last term's of size $1/\sqrt{n}$.) So imagine you're trying to find the nearest neighbour of something, the most similar patient, the most similar customer, in data with ten thousand truly independent features. There's no nearest neighbour. I mean there's one, technically, but he's nearest the way one grain of sand is the tallest. Nearest and furthest are about the same. Similarity has evaporated.
 
 And then volume, the ball. The volume of the ball with radius one goes up with the dimension at first, 3.14 in the plane, 4.19 in space, 4.93, and it reaches a maximum at dimension five, 5.26, and then, and nobody's ever ready for this, it goes *down*. In dimension ten it's 2.55, in dimension twenty it's 0.026, and it heads for zero. The ball inscribed in a cube, which in the plane takes up most of the square, in dimension ten takes up a quarter of one percent of the cube. The cube's all corners. The centre's deserted, everything's in the corners, like a bad party.
 
@@ -142,7 +164,7 @@ But it's a curse with money in it, and this is what I meant about the beautiful 
 
 $$k \approx \frac{8 \ln N}{\varepsilon^2}$$
 
-dimensions, and, once you've rescaled, all the distances between all the pairs can be preserved up to a factor of about $1 \pm \varepsilon$. For a million points and twenty percent tolerance it's around three thousand. And the number you started with, the billion, isn't in the formula. It doesn't matter! You can crush a billion dimensions blindfolded, with no cleverness at all, without even looking at your data, and the shape survives. The clever methods look at the data. This one just rolls dice, and it works *because* the dice are so predictable up there.
+dimensions, and, once you've rescaled, all the distances between all the pairs can be preserved up to a factor of about $1 \pm \varepsilon$. For a million points and twenty percent tolerance it's around three thousand. And the number you started with, the billion, isn't in the formula. It doesn't matter! You can crush a billion dimensions blindfolded, with no cleverness at all, without even looking at your data, and the shape survives. (The proof is short enough to whisper. Multiply a vector $x$ of length one by a $k \times D$ matrix of independent standard Gaussians and divide by $\sqrt{k}$. The squared length of the result is an average of $k$ squared Gaussians, and it misses its mean, one, by more than $\varepsilon$ with probability at most $2e^{-k\varepsilon^2/8}$, for $\varepsilon$ between 0 and 1. Apply this to the normalised difference of each pair of points, there are fewer than $N^2/2$ of them, and the chance that any pair is spoiled is under $N^2 e^{-k\varepsilon^2/8}$, which is at most one as soon as $k \ge 16 \ln N / \varepsilon^2$. So some matrix works. More careful people get the 16 down to about 8, and this is for squared lengths, which is what one usually wants. And did you see, it's the same argument as the seventy two billion, a small failure probability beaten against the number of pairs.) The clever methods look at the data. This one just rolls dice, and it works *because* the dice are so predictable up there.
 
 There's a person I want to mention because he saw all this before it was fashionable, he saw it literally I think, Ronald Fisher, who was so short-sighted that as a student he'd been forbidden to work by electric light and had to learn mathematics in his head, in pictures. (He was also a convinced eugenicist, and I'm not going to skate past that, he was a great mind that went to some ugly places.) In 1915 he's thinking about the correlation between two series of measurements. And he sees that if you take $n$ observations of one thing and subtract the average, it's a vector, and $n$ observations of the other thing is another vector, and the correlation coefficient, that cooked-up thing with the covariance on top and the standard deviations underneath, is simply the cosine of the angle between the two! So when two things have absolutely nothing to do with each other their correlation is the cosine between two random directions in $n-1$ dimensions, and it's distributed exactly according to our formula, the bread. This is why the rule of thumb says a correlation doesn't count unless it's bigger than about $2/\sqrt{n}$. It's the size of the accident. Every $p$-value for a correlation that's ever been printed, in every psychology paper, on every box of medicine, is somebody asking, is this angle further from 90 degrees than two strangers would be.
 
